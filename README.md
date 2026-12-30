@@ -1,8 +1,18 @@
 ### Marat
 
-Building local-first AI & LLM products end-to-end: live speech-to-text, hybrid RAG with verified citations, MCP & HITL agents, evaluation harnesses, and production web/macOS apps.
+Building production AI & full-stack products end-to-end: deterministic analytics & PostgreSQL workers, grounded LLM/RAG systems with fail-closed verification, live speech-to-text, MCP & HITL agents, evaluation harnesses, and web/macOS apps.
 
 ---
+
+#### Featured Project: [AnomalyDesk](https://github.com/4NARCHIS7/anomaly-desk) (`v1.0.0`)
+
+Business metrics control center, deterministic anomaly investigation engine, and safe HITL approval plane for Russian e-commerce (`WB`, `Ozon`) & `B2B (1C)` + public web demo: **[anomalydesk.217-30-10-236.sslip.io](https://anomalydesk.217-30-10-236.sslip.io/)** *(90-day RF demo dataset, no sign-up, works in RF without VPN)*.
+
+- **0% LLM math & deterministic analytics:** strictly PostgreSQL 16 (`NUMERIC(14,2)`, zero `FLOAT`) + Python `Decimal` across 16 Alembic-managed tables ([ADR-0001](https://github.com/4NARCHIS7/anomaly-desk/blob/main/docs/decisions/ADR-0001-architecture-and-vps-budget.md), [ADR-0002](https://github.com/4NARCHIS7/anomaly-desk/blob/main/docs/decisions/ADR-0002-deterministic-math-and-fact-ledger.md)); additive **P&L Waterfall** (`Σ = Δ` to `0.00 ₽`, safe on zeros & negative margins), **3-factor Shapley** (`Orders × AOV × Buyout`), **MAD/DOW** detector with OOS exclusion & RF promo suppression (`11.11`, Black Friday, `23.02`, `08.03`), **6 RF business invariants**, and honest open-cohort **Abstention** (`409 Conflict`).
+- **Grounded AI, Fail-Closed Verifier & Eval harness:** `Deterministic-First` routing (`$0` when SQL + `ops_events` explain an incident), random-nonce `<untrusted_data_...>` isolation, zero-tool LLM client with atomic PostgreSQL `$0.50`/day budget cap, **4-gate Fail-Closed Verifier** (`{{F_id}}` / `{{Q_id}}`, strict `ProposedAction` enum, live `$0` Test Verifier UI), and a **34-case CI eval suite** (**34/34 PASS**, 8/8 Release Gates: `0%` numeric hallucination, `100%` verbatim quotes, `100%` prompt-injection resistance across 8 attacks, `0` noise FP, `p95 1 ms`).
+- **PostgreSQL worker, ACID HITL & integrations:** `asyncio` **`FOR UPDATE SKIP LOCKED`** Transactional Outbox worker (backoff, lease recovery, DLQ, per-sandbox Circuit Breaker, PG `worker_heartbeat` healthcheck — zero Celery/Redis), Copy-on-Write visitor sandboxes (`FULL OUTER JOIN` CTE + TTL GC + streaming `UTF-8`/`cp1251` CSV 2-tier Circuit Breaker), optimistic-locked HITL (`version` + `idempotency_key`), **Telegram Night HITL Preview** / deep-link bot, single-connection `PG LISTEN/NOTIFY` SSE, SSRF-safe **HMAC-SHA256 Webhook Inspector**, and stdlib **CSV / 3-sheet OOXML `.xlsx` / Markdown** exports.
+- **Read-only MCP server:** pure-stdlib stdio JSON-RPC 2.0 **MCP server** (`python -m backend.app.mcp`) exposing 5 analytics & evidence tools strictly inside `SET TRANSACTION READ ONLY` transactions with `untrusted_text: true` tagging.
+- **Frontend, deployment & CI:** React 19 + TypeScript (`strict`, zero `any`) + Vite + Tailwind v4 + Inline SVG + `openapi-typescript` (`Mineral Ledger` UI, **109.64 KB** JS+CSS gzip, self-hosted `.woff2` with `₽` subset, **0 external CDNs**, `360px` mobile), multi-stage GHCR image + Caddy HTTP/3 (`206 MiB` live VPS RAM across 3 healthy containers), **162 live PostgreSQL 16 tests**, `mypy --strict`, `ruff`, and `alembic check`.
 
 #### Featured Project: [Meeting Copilot](https://github.com/4NARCHIS7/meeting-copilot) (`v0.6.0`)
 
@@ -20,4 +30,4 @@ Local-first meeting assistant for work calls on macOS + public web demo: **[217-
 
 #### Stack
 
-`Python` · `FastAPI` · `SQLite / FTS5` · `ONNX Runtime` · `PyTorch` · `MCP` · `Claude / OpenRouter / Ollama` · `Swift / SwiftUI` · `Docker` · `Caddy` · `GitHub Actions`
+`Python` · `FastAPI` · `PostgreSQL 16` · `Alembic` · `SQLite / FTS5` · `React / TypeScript` · `Tailwind v4` · `ONNX Runtime` · `PyTorch` · `MCP` · `Claude / DeepSeek / OpenRouter / Ollama` · `Swift / SwiftUI` · `Docker` · `Caddy` · `GitHub Actions`
